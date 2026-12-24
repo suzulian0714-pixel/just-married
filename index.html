@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just Married</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f4ee;--ink:#25201b;--soft:#4a443b;--accent:#8a7148;--serif:"Cormorant Garamond","Shippori Mincho",Georgia,serif;--jp:"Shippori Mincho","Hiragino Mincho ProN",serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:600 16px/1.8 var(--jp);overflow-x:clip}
+.hero{position:relative;min-height:100svh;display:grid;place-items:start center;overflow:hidden;text-align:center}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.slides{position:absolute;inset:0;background:#e9e5dc}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 1.8s ease}
+.slides img.on{opacity:1}
+@media (min-aspect-ratio:1/1){.slides img:not(:nth-child(4)){object-position:center 20%}}
+.title{position:relative;padding:3svh 16px 0;width:100%}
+.names{position:relative;display:inline-block;padding:0 1em}
+.amp{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font:italic 400 clamp(64px,13svh,130px)/1 var(--serif);color:var(--accent);opacity:.18;pointer-events:none}
+.names p{position:relative;text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 6px #fff,0 0 10px #fff,0 0 14px #fff,0 0 20px rgba(255,255,255,.9);margin:0;font:600 clamp(14px,min(4.6vw,2.6svh),24px)/1.35 var(--serif);letter-spacing:.16em;white-space:nowrap;text-transform:uppercase}
+.band{padding:clamp(48px,8vw,96px) max(5vw,16px);text-align:center}
+.msg{max-width:34em;margin:0 auto;font-size:16px;line-height:2.1}
+.msg h2{font:italic 400 clamp(30px,5vw,44px)/1.1 var(--serif);margin:0 0 .8em;color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.title{animation:rise 1.6s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(12px)}}}
+.report .msg{padding:clamp(8px,3vw,32px) 0}
+.report p:last-child{margin-bottom:0}
+.report p{margin:0 0 1.8em}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="slides" aria-hidden="true">
+    <img src="hero-1.webp" alt="" class="on" fetchpriority="high" decoding="async">
+    <img src="hero-2.webp" alt="" loading="lazy" decoding="async">
+    <img src="hero-3.webp" alt="" loading="lazy" decoding="async">
+    <img src="hero-4.webp" alt="" loading="lazy" decoding="async">
+    <img src="hero-5.webp" alt="" loading="lazy" decoding="async">
+    <img src="hero-6.webp" alt="" loading="lazy" decoding="async">
+    <img src="hero-7.webp" alt="" loading="lazy" decoding="async">
+    <img src="hero-8.webp" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="title">
+    <h1 style="margin:0;font:italic 500 clamp(30px,min(10.5vw,6svh),64px)/1.05 var(--serif);letter-spacing:.02em;color:var(--ink);text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 6px #fff,0 0 10px #fff,0 0 14px #fff,0 0 20px rgba(255,255,255,.9)">Just Married</h1>
+    <p style="margin:.2em 0 1svh;font:600 clamp(13px,min(4vw,2.3svh),20px)/1.4 var(--serif);letter-spacing:.18em;color:var(--ink);text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 6px #fff,0 0 10px #fff,0 0 14px #fff,0 0 20px rgba(255,255,255,.9)">December 24, 2026</p>
+    <div class="names">
+      <span class="amp">&amp;</span>
+      <p>Hayato Matsumoto</p>
+      <p>Suzuka Kume</p>
+    </div>
+  </div>
+</header>
+
+
+<section class="band report">
+  <div class="msg">
+    <p>私事ではございますが<br>2026年12月24日に入籍いたしました</p>
+    <p>ふたりで力を合わせて<br>明るい家庭を築いてまいります</p>
+    <p>未熟なふたりですが<br>今後ともよろしくお願いいたします</p>
+  </div>
+</section>
+
+<script>
+(()=>{const im=[...document.querySelectorAll(".slides img")];let i=0;im.slice(1).forEach(e=>{e.loading="eager"});setInterval(()=>{im[i].classList.remove("on");i=(i+1)%im.length;im[i].classList.add("on")},5000)})();
+</script>
+</body>
+</html>
